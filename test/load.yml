@@ -1,0 +1,18 @@
+# CI でプラグインの読み込みを確かめるための設定。Treasure Data には接続しない。
+# endpoint は接続を拒否される 127.0.0.1 にし、再試行せずに失敗させる。
+in:
+  type: file
+  path_prefix: /work/data.csv
+  parser:
+    type: csv
+    skip_header_lines: 1
+    columns:
+      - {name: id, type: long}
+      - {name: name, type: string}
+out:
+  type: td
+  apikey: dummy
+  endpoint: 127.0.0.1
+  database: ci_database
+  table: ci_table
+  retry_limit: 0
