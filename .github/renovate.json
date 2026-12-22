@@ -30,7 +30,44 @@
       "security"
     ]
   },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Dockerfile の ARG に書いた Embulk の版を追跡する",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG EMBULK_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "embulk/embulk",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Dockerfile の ARG に書いた JRuby の版を追跡する",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG JRUBY_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "org.jruby:jruby-complete",
+      "datasourceTemplate": "maven"
+    },
+    {
+      "customType": "regex",
+      "description": "Dockerfile の ARG に書いた embulk-output-td の版を追跡する",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG EMBULK_OUTPUT_TD_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "embulk-output-td",
+      "datasourceTemplate": "rubygems"
+    }
+  ],
   "packageRules": [
+    {
+      "description": "Embulk 0.11 以降は JRuby と gem の導入手順が変わるため、0.10 系に留める",
+      "matchPackageNames": ["embulk/embulk"],
+      "allowedVersions": "<0.11.0"
+    },
+    {
+      "description": "JRuby 10 以降は Java 8 で動かないため、9.4 系に留める",
+      "matchPackageNames": ["org.jruby:jruby-complete"],
+      "allowedVersions": "<10"
+    },
     {
       "description": [
         "依存更新はすべて chore プレフィックスで出す。",
