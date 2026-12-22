@@ -27,12 +27,13 @@ ARG JRUBY_SHA256=962db7081068bef521b2220980cbda45767fd249a6309aa89165f5b4c158e3b
 ARG EMBULK_OUTPUT_TD_VERSION=0.8.3
 
 # 取得した jar は、実行する前にハッシュを照合する。
+# 配布元が一時的に 429 や 5xx を返してもビルドを失敗させないよう、取得は再試行する。
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN curl -fsSL \
+RUN curl -fsSL --retry 5 \
   --create-dirs -o $HOME/.embulk/bin/embulk "https://github.com/embulk/embulk/releases/download/v${EMBULK_VERSION}/embulk-${EMBULK_VERSION}.jar" \
   && echo "${EMBULK_SHA256}  $HOME/.embulk/bin/embulk" | sha256sum -c - \
   && chmod +x $HOME/.embulk/bin/embulk \
-  && curl -fsSL \
+  && curl -fsSL --retry 5 \
     --create-dirs -o $HOME/.embulk/lib/jruby-complete.jar \
     "https://repo1.maven.org/maven2/org/jruby/jruby-complete/${JRUBY_VERSION}/jruby-complete-${JRUBY_VERSION}.jar" \
   && echo "${JRUBY_SHA256}  $HOME/.embulk/lib/jruby-complete.jar" | sha256sum -c - \
