@@ -21,4 +21,4 @@ permissions:
 
 jobs:
   zizmor:
-    uses: genzouw/ci-workflows/.github/workflows/zizmor.yml@4fc3106562c37aadc14b2f16ae642275baa494dc # v9.0.3
+    uses: genzouw/ci-workflows/.github/workflows/zizmor.yml@3f8161fdc6c3da83967e793a050e6c6b4ee140cc # v9.0.4
